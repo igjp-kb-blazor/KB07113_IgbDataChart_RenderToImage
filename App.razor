@@ -1,0 +1,48 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div>
+    <div>
+        <button @onclick="this.OnImageButtonClick">Download</button>
+    </div>
+    <IgbDataChart Height="500px" Width="500px">
+        <IgbCategoryXAxis Name="xAxis" Label="Label" DataSource="this.Data" />
+        <IgbNumericYAxis Name="yAxis" />
+        <IgbColumnSeries XAxisName="xAxis" YAxisName="yAxis" DataSource="this.Data" ValueMemberPath="Value" />
+    </IgbDataChart>
+</div>
+
+@code {
+    private IJSObjectReference? _JSModule;
+
+    public List<SampleData> Data { get; set; } = [];
+
+    protected override void OnInitialized()
+    {
+        for (var i = 0; i < 10; i++)
+        {
+            this.Data.Add(new SampleData { Label = "Item " + i.ToString(), Value = i });
+        }
+    }
+
+    /// <summary>
+    /// チャートを画像に変換して、ファイルとしてダウンロードします。
+    /// </summary>
+    public async Task OnImageButtonClick(MouseEventArgs e)
+    {
+        this._JSModule ??= await this.JS.InvokeAsync<IJSObjectReference>("import", "./App.razor.js");
+        await this._JSModule.InvokeVoidAsync("renderChartToImage");
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (this._JSModule != null) await this._JSModule.DisposeAsync();
+    }
+
+    public class SampleData
+    {
+        public string Label { get; set; } = "";
+
+        public int Value { get; set; }
+    }
+}
