@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31613.86
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataChartToImage", "DataChartToImage\DataChartToImage.csproj", "{47BEF2B6-7C5A-4F02-B159-3244A6A47C12}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{47BEF2B6-7C5A-4F02-B159-3244A6A47C12}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{47BEF2B6-7C5A-4F02-B159-3244A6A47C12}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{47BEF2B6-7C5A-4F02-B159-3244A6A47C12}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{47BEF2B6-7C5A-4F02-B159-3244A6A47C12}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3C7F17B6-4CC2-4D9F-A1E2-ABD4E33A6D22}
+	EndGlobalSection
+EndGlobal
